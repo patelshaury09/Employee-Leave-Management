@@ -1,0 +1,3641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LeaveFlow HR - HR Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+/* =====================================================
+   RESET
+===================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+
+    --primary:#4f46e5;
+    --secondary:#7c3aed;
+
+    --bg:#f5f7fb;
+    --card:#ffffff;
+
+    --text:#111827;
+    --muted:#6b7280;
+
+    --border:#e5e7eb;
+
+    --green:#16a34a;
+    --orange:#ea580c;
+    --red:#dc2626;
+    --blue:#0284c7;
+
+    --sidebar:#111827;
+
+}
+
+body.dark{
+
+    --bg:#0f172a;
+    --card:#1e293b;
+
+    --text:#f8fafc;
+    --muted:#94a3b8;
+
+    --border:#334155;
+
+    --sidebar:#020617;
+
+}
+
+body{
+
+    font-family:
+        Inter,
+        Arial,
+        sans-serif;
+
+    background:var(--bg);
+
+    color:var(--text);
+
+    min-height:100vh;
+
+}
+
+button,
+input,
+select{
+
+    font-family:inherit;
+
+}
+
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+.sidebar{
+
+    position:fixed;
+
+    left:0;
+    top:0;
+    bottom:0;
+
+    width:260px;
+
+    background:var(--sidebar);
+
+    color:white;
+
+    padding:22px 15px;
+
+    z-index:1000;
+
+    overflow-y:auto;
+
+    transition:.3s;
+
+}
+
+.brand{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:
+        5px
+        12px
+        28px;
+
+}
+
+.brand-icon{
+
+    width:43px;
+    height:43px;
+
+    border-radius:12px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #4f46e5,
+            #7c3aed
+        );
+
+    font-size:20px;
+
+}
+
+.brand-text{
+
+    font-size:20px;
+
+    font-weight:800;
+
+}
+
+.brand-text span{
+
+    font-weight:400;
+
+    opacity:.6;
+
+}
+
+.menu-title{
+
+    color:#64748b;
+
+    font-size:10px;
+
+    font-weight:800;
+
+    text-transform:uppercase;
+
+    letter-spacing:1px;
+
+    padding:
+        15px
+        12px
+        8px;
+
+}
+
+.nav-item{
+
+    width:100%;
+
+    border:0;
+
+    background:transparent;
+
+    color:#94a3b8;
+
+    padding:12px;
+
+    border-radius:10px;
+
+    margin-bottom:4px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    cursor:pointer;
+
+    text-align:left;
+
+    font-size:13px;
+
+    transition:.2s;
+
+}
+
+.nav-item:hover{
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            .07
+        );
+
+    color:white;
+
+}
+
+.nav-item.active{
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(79,70,229,.95),
+            rgba(124,58,237,.9)
+        );
+
+    color:white;
+
+    box-shadow:
+        0 8px 20px
+        rgba(
+            79,
+            70,
+            229,
+            .25
+        );
+
+}
+
+.nav-icon{
+
+    width:22px;
+
+    text-align:center;
+
+    font-size:16px;
+
+}
+
+.nav-badge{
+
+    margin-left:auto;
+
+    background:#ef4444;
+
+    color:white;
+
+    font-size:10px;
+
+    padding:
+        3px
+        7px;
+
+    border-radius:20px;
+
+}
+
+.sidebar-bottom{
+
+    margin-top:25px;
+
+    padding-top:20px;
+
+    border-top:
+        1px solid
+        rgba(
+            255,
+            255,
+            255,
+            .08
+        );
+
+}
+
+
+/* =====================================================
+   MAIN
+===================================================== */
+
+.main{
+
+    margin-left:260px;
+
+    min-height:100vh;
+
+}
+
+.topbar{
+
+    height:72px;
+
+    background:var(--card);
+
+    border-bottom:
+        1px solid
+        var(--border);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    padding:
+        0
+        30px;
+
+    position:sticky;
+
+    top:0;
+
+    z-index:900;
+
+}
+
+.mobile-menu{
+
+    display:none;
+
+    border:0;
+
+    background:transparent;
+
+    color:var(--text);
+
+    font-size:24px;
+
+    cursor:pointer;
+
+}
+
+.search{
+
+    width:360px;
+
+    position:relative;
+
+}
+
+.search input{
+
+    width:100%;
+
+    height:40px;
+
+    border:
+        1px solid
+        var(--border);
+
+    background:var(--bg);
+
+    color:var(--text);
+
+    border-radius:10px;
+
+    padding:
+        0
+        15px
+        0
+        38px;
+
+    outline:none;
+
+}
+
+.search span{
+
+    position:absolute;
+
+    left:13px;
+
+    top:10px;
+
+    color:var(--muted);
+
+}
+
+.top-actions{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+.icon-btn{
+
+    width:40px;
+
+    height:40px;
+
+    border:
+        1px solid
+        var(--border);
+
+    background:var(--card);
+
+    color:var(--text);
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    position:relative;
+
+}
+
+.notification-dot{
+
+    width:7px;
+
+    height:7px;
+
+    background:#ef4444;
+
+    border-radius:50%;
+
+    position:absolute;
+
+    top:8px;
+
+    right:8px;
+
+}
+
+.profile{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+}
+
+.avatar{
+
+    width:40px;
+
+    height:40px;
+
+    border-radius:50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #4f46e5,
+            #7c3aed
+        );
+
+    color:white;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-weight:800;
+
+}
+
+.profile-info strong{
+
+    display:block;
+
+    font-size:13px;
+
+}
+
+.profile-info span{
+
+    display:block;
+
+    font-size:11px;
+
+    color:var(--muted);
+
+}
+
+
+/* =====================================================
+   CONTENT
+===================================================== */
+
+.content{
+
+    padding:30px;
+
+}
+
+.page-heading{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    margin-bottom:25px;
+
+}
+
+.page-heading h1{
+
+    font-size:28px;
+
+    letter-spacing:-.7px;
+
+}
+
+.page-heading p{
+
+    color:var(--muted);
+
+    font-size:13px;
+
+    margin-top:5px;
+
+}
+
+.date-badge{
+
+    background:var(--card);
+
+    border:
+        1px solid
+        var(--border);
+
+    padding:
+        11px
+        15px;
+
+    border-radius:10px;
+
+    font-size:12px;
+
+    color:var(--muted);
+
+}
+
+
+/* =====================================================
+   STATS
+===================================================== */
+
+.stats{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(
+            4,
+            1fr
+        );
+
+    gap:18px;
+
+    margin-bottom:22px;
+
+}
+
+.stat-card{
+
+    background:var(--card);
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius:16px;
+
+    padding:20px;
+
+    transition:.25s;
+
+}
+
+.stat-card:hover{
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0
+        12px
+        30px
+        rgba(
+            0,
+            0,
+            0,
+            .06
+        );
+
+}
+
+.stat-top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.stat-icon{
+
+    width:43px;
+
+    height:43px;
+
+    border-radius:12px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:19px;
+
+}
+
+.purple{
+
+    background:#eef2ff;
+
+    color:#4f46e5;
+
+}
+
+.green{
+
+    background:#ecfdf5;
+
+    color:#16a34a;
+
+}
+
+.orange{
+
+    background:#fff7ed;
+
+    color:#ea580c;
+
+}
+
+.blue{
+
+    background:#eff6ff;
+
+    color:#0284c7;
+
+}
+
+.stat-card h3{
+
+    font-size:28px;
+
+    margin-top:18px;
+
+}
+
+.stat-card p{
+
+    color:var(--muted);
+
+    font-size:12px;
+
+    margin-top:3px;
+
+}
+
+.trend{
+
+    color:var(--green);
+
+    font-size:11px;
+
+    font-weight:700;
+
+}
+
+
+/* =====================================================
+   GRID
+===================================================== */
+
+.grid{
+
+    display:grid;
+
+    grid-template-columns:
+        1.35fr
+        1fr;
+
+    gap:20px;
+
+    margin-bottom:22px;
+
+}
+
+.card{
+
+    background:var(--card);
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius:16px;
+
+    padding:20px;
+
+}
+
+.card-header{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    margin-bottom:18px;
+
+}
+
+.card-header h2{
+
+    font-size:16px;
+
+}
+
+.view-link{
+
+    color:var(--primary);
+
+    font-size:12px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+}
+
+
+/* =====================================================
+   LEAVE APPROVAL
+===================================================== */
+
+.approval-list{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+
+}
+
+.approval-item{
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius:12px;
+
+    padding:13px;
+
+    display:grid;
+
+    grid-template-columns:
+        auto
+        1fr
+        auto;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+.employee-avatar{
+
+    width:40px;
+
+    height:40px;
+
+    border-radius:50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #e0e7ff,
+            #ddd6fe
+        );
+
+    color:#4338ca;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:12px;
+
+    font-weight:800;
+
+}
+
+.approval-info strong{
+
+    display:block;
+
+    font-size:12px;
+
+}
+
+.approval-info span{
+
+    display:block;
+
+    color:var(--muted);
+
+    font-size:10px;
+
+    margin-top:3px;
+
+}
+
+.approval-actions{
+
+    display:flex;
+
+    gap:6px;
+
+}
+
+.approve-btn,
+.reject-btn{
+
+    border:0;
+
+    padding:
+        7px
+        10px;
+
+    border-radius:7px;
+
+    cursor:pointer;
+
+    font-size:10px;
+
+    font-weight:700;
+
+}
+
+.approve-btn{
+
+    background:#dcfce7;
+
+    color:#15803d;
+
+}
+
+.reject-btn{
+
+    background:#fee2e2;
+
+    color:#b91c1c;
+
+}
+
+
+/* =====================================================
+   DEPARTMENT
+===================================================== */
+
+.department{
+
+    margin-bottom:18px;
+
+}
+
+.department-top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-bottom:7px;
+
+}
+
+.department-top strong{
+
+    font-size:12px;
+
+}
+
+.department-top span{
+
+    color:var(--muted);
+
+    font-size:11px;
+
+}
+
+.progress{
+
+    height:8px;
+
+    background:var(--bg);
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+}
+
+.progress-bar{
+
+    height:100%;
+
+    border-radius:20px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #4f46e5,
+            #7c3aed
+        );
+
+}
+
+
+/* =====================================================
+   TABLE
+===================================================== */
+
+.table-card{
+
+    margin-bottom:22px;
+
+}
+
+.table-toolbar{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    margin-bottom:15px;
+
+}
+
+.filter{
+
+    padding:
+        9px
+        12px;
+
+    border:
+        1px solid
+        var(--border);
+
+    background:var(--bg);
+
+    color:var(--text);
+
+    border-radius:8px;
+
+    font-size:11px;
+
+    outline:none;
+
+}
+
+.table-wrapper{
+
+    overflow-x:auto;
+
+}
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    min-width:850px;
+
+}
+
+th{
+
+    text-align:left;
+
+    color:var(--muted);
+
+    font-size:10px;
+
+    text-transform:uppercase;
+
+    letter-spacing:.6px;
+
+    padding:13px;
+
+    border-bottom:
+        1px solid
+        var(--border);
+
+}
+
+td{
+
+    padding:14px 13px;
+
+    border-bottom:
+        1px solid
+        var(--border);
+
+    font-size:12px;
+
+}
+
+tbody tr:hover{
+
+    background:
+        rgba(
+            99,
+            102,
+            241,
+            .035
+        );
+
+}
+
+.employee-cell{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+}
+
+.small-avatar{
+
+    width:32px;
+
+    height:32px;
+
+    border-radius:50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ede9fe,
+            #e0e7ff
+        );
+
+    color:#4338ca;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:9px;
+
+    font-weight:800;
+
+}
+
+.employee-name strong{
+
+    display:block;
+
+    font-size:11px;
+
+}
+
+.employee-name span{
+
+    display:block;
+
+    color:var(--muted);
+
+    font-size:9px;
+
+    margin-top:2px;
+
+}
+
+.status{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:5px;
+
+    padding:
+        5px
+        9px;
+
+    border-radius:20px;
+
+    font-size:10px;
+
+    font-weight:700;
+
+}
+
+.status-active{
+
+    background:#ecfdf5;
+
+    color:#15803d;
+
+}
+
+.status-leave{
+
+    background:#fff7ed;
+
+    color:#c2410c;
+
+}
+
+.status-inactive{
+
+    background:#fee2e2;
+
+    color:#b91c1c;
+
+}
+
+.status-dot{
+
+    width:6px;
+
+    height:6px;
+
+    border-radius:50%;
+
+    background:currentColor;
+
+}
+
+
+/* =====================================================
+   CHART
+===================================================== */
+
+.chart-box{
+
+    height:280px;
+
+}
+
+
+/* =====================================================
+   QUICK ACTIONS
+===================================================== */
+
+.quick-actions{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(
+            2,
+            1fr
+        );
+
+    gap:10px;
+
+}
+
+.quick-btn{
+
+    border:
+        1px solid
+        var(--border);
+
+    background:var(--bg);
+
+    color:var(--text);
+
+    padding:14px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    text-align:left;
+
+    transition:.2s;
+
+}
+
+.quick-btn:hover{
+
+    border-color:
+        var(--primary);
+
+    transform:
+        translateY(-2px);
+
+}
+
+.quick-btn strong{
+
+    display:block;
+
+    font-size:12px;
+
+}
+
+.quick-btn span{
+
+    display:block;
+
+    color:var(--muted);
+
+    font-size:9px;
+
+    margin-top:4px;
+
+}
+
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+.toast{
+
+    position:fixed;
+
+    right:25px;
+
+    bottom:25px;
+
+    background:#111827;
+
+    color:white;
+
+    padding:
+        14px
+        18px;
+
+    border-radius:11px;
+
+    font-size:13px;
+
+    box-shadow:
+        0
+        15px
+        35px
+        rgba(
+            0,
+            0,
+            0,
+            .2
+        );
+
+    transform:
+        translateY(
+            120px
+        );
+
+    opacity:0;
+
+    transition:.3s;
+
+    z-index:3000;
+
+}
+
+.toast.show{
+
+    transform:
+        translateY(0);
+
+    opacity:1;
+
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width:1100px){
+
+    .stats{
+
+        grid-template-columns:
+            repeat(
+                2,
+                1fr
+            );
+
+    }
+
+    .grid{
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+}
+
+@media(max-width:800px){
+
+    .sidebar{
+
+        transform:
+            translateX(
+                -100%
+            );
+
+    }
+
+    .sidebar.open{
+
+        transform:
+            translateX(0);
+
+    }
+
+    .main{
+
+        margin-left:0;
+
+    }
+
+    .mobile-menu{
+
+        display:block;
+
+    }
+
+    .topbar{
+
+        padding:
+            0
+            15px;
+
+    }
+
+    .search{
+
+        display:none;
+
+    }
+
+    .profile-info{
+
+        display:none;
+
+    }
+
+    .content{
+
+        padding:18px;
+
+    }
+
+}
+
+@media(max-width:550px){
+
+    .stats{
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+    .page-heading{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:10px;
+
+    }
+
+    .approval-item{
+
+        grid-template-columns:
+            auto
+            1fr;
+
+    }
+
+    .approval-actions{
+
+        grid-column:
+            1 /
+            -1;
+
+    }
+
+    .quick-actions{
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside
+    class="sidebar"
+    id="sidebar"
+>
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            📅
+        </div>
+
+        <div class="brand-text">
+            LeaveFlow <span>HR</span>
+        </div>
+
+    </div>
+
+
+    <div class="menu-title">
+        HR Management
+    </div>
+
+
+    <button
+        class="nav-item active"
+        onclick="setActive(this)"
+    >
+
+        <span class="nav-icon">
+            📊
+        </span>
+
+        HR Dashboard
+
+    </button>
+
+
+    <button
+        class="nav-item"
+        onclick="scrollToSection('approvalSection')"
+    >
+
+        <span class="nav-icon">
+            ✅
+        </span>
+
+        Leave Approvals
+
+        <span
+            class="nav-badge"
+            id="approvalBadge"
+        >
+            4
+        </span>
+
+    </button>
+
+
+    <button
+        class="nav-item"
+        onclick="scrollToSection('employeeSection')"
+    >
+
+        <span class="nav-icon">
+            👥
+        </span>
+
+        Employees
+
+    </button>
+
+
+    <button
+        class="nav-item"
+        onclick="scrollToSection('departmentSection')"
+    >
+
+        <span class="nav-icon">
+            🏢
+        </span>
+
+        Departments
+
+    </button>
+
+
+    <div class="menu-title">
+        Reports
+    </div>
+
+
+    <button
+        class="nav-item"
+        onclick="showToast('Leave reports are ready for export')"
+    >
+
+        <span class="nav-icon">
+            📈
+        </span>
+
+        Leave Reports
+
+    </button>
+
+
+    <button
+        class="nav-item"
+        onclick="showToast('Attendance reports opened')"
+    >
+
+        <span class="nav-icon">
+            🕒
+        </span>
+
+        Attendance
+
+    </button>
+
+
+    <button
+        class="nav-item"
+        onclick="showToast('Payroll module is available in the full version')"
+    >
+
+        <span class="nav-icon">
+            💰
+        </span>
+
+        Payroll
+
+    </button>
+
+
+    <div class="menu-title">
+        System
+    </div>
+
+
+    <button
+        class="nav-item"
+        onclick="showToast('Company settings opened')"
+    >
+
+        <span class="nav-icon">
+            ⚙️
+        </span>
+
+        Settings
+
+    </button>
+
+
+    <button
+        class="nav-item"
+        onclick="showToast('HR profile opened')"
+    >
+
+        <span class="nav-icon">
+            👤
+        </span>
+
+        My Profile
+
+    </button>
+
+
+    <div class="sidebar-bottom">
+
+        <button
+            class="nav-item"
+            onclick="logout()"
+        >
+
+            <span class="nav-icon">
+                🚪
+            </span>
+
+            Logout
+
+        </button>
+
+    </div>
+
+</aside>
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="main">
+
+
+<!-- TOPBAR -->
+
+<header class="topbar">
+
+
+    <button
+        class="mobile-menu"
+        onclick="toggleSidebar()"
+    >
+        ☰
+    </button>
+
+
+    <div class="search">
+
+        <span>
+            🔍
+        </span>
+
+        <input
+            type="text"
+            id="globalSearch"
+            placeholder="Search employees..."
+            oninput="searchEmployees()"
+        >
+
+    </div>
+
+
+    <div class="top-actions">
+
+
+        <button
+            class="icon-btn"
+            onclick="toggleDarkMode()"
+            title="Dark mode"
+        >
+            🌙
+        </button>
+
+
+        <button
+            class="icon-btn"
+            onclick="showToast('You have 4 pending leave approvals')"
+            title="Notifications"
+        >
+
+            🔔
+
+            <span
+                class="notification-dot"
+            ></span>
+
+        </button>
+
+
+        <div class="profile">
+
+            <div class="avatar">
+                HR
+            </div>
+
+            <div class="profile-info">
+
+                <strong>
+                    Priya Sharma
+                </strong>
+
+                <span>
+                    HR Manager
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- =====================================================
+     CONTENT
+===================================================== -->
+
+<section class="content">
+
+
+<!-- PAGE HEADING -->
+
+<div class="page-heading">
+
+    <div>
+
+        <h1>
+            HR Dashboard 👋
+        </h1>
+
+        <p>
+            Manage employees, leaves and HR operations from one place.
+        </p>
+
+    </div>
+
+
+    <div class="date-badge">
+        📅 August 8, 2026
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     STATS
+===================================================== -->
+
+<div class="stats">
+
+
+    <div class="stat-card">
+
+        <div class="stat-top">
+
+            <div class="stat-icon purple">
+                👥
+            </div>
+
+            <span class="trend">
+                +8.2%
+            </span>
+
+        </div>
+
+        <h3>
+            248
+        </h3>
+
+        <p>
+            Total Employees
+        </p>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-top">
+
+            <div class="stat-icon green">
+                🟢
+            </div>
+
+            <span class="trend">
+                94.8%
+            </span>
+
+        </div>
+
+        <h3>
+            231
+        </h3>
+
+        <p>
+            Active Employees
+        </p>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-top">
+
+            <div class="stat-icon orange">
+                ⏳
+            </div>
+
+            <span class="trend">
+                Action Required
+            </span>
+
+        </div>
+
+        <h3 id="pendingCount">
+            4
+        </h3>
+
+        <p>
+            Pending Leave Requests
+        </p>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-top">
+
+            <div class="stat-icon blue">
+                🏖️
+            </div>
+
+            <span class="trend">
+                This Month
+            </span>
+
+        </div>
+
+        <h3>
+            37
+        </h3>
+
+        <p>
+            Employees On Leave
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     APPROVAL + DEPARTMENT
+===================================================== -->
+
+<div class="grid">
+
+
+    <!-- APPROVALS -->
+
+    <div
+        class="card"
+        id="approvalSection"
+    >
+
+        <div class="card-header">
+
+            <h2>
+                🔔 Leave Approvals
+            </h2>
+
+            <span
+                class="view-link"
+                onclick="showToast('Showing all pending requests')"
+            >
+                View All →
+            </span>
+
+        </div>
+
+
+        <div
+            class="approval-list"
+            id="approvalList"
+        >
+
+
+            <div class="approval-item">
+
+                <div class="employee-avatar">
+                    RK
+                </div>
+
+                <div class="approval-info">
+
+                    <strong>
+                        Rohan Kumar
+                    </strong>
+
+                    <span>
+                        Annual Leave • Aug 12 - Aug 14 • 3 days
+                    </span>
+
+                </div>
+
+                <div class="approval-actions">
+
+                    <button
+                        class="approve-btn"
+                        onclick="approveLeave(this)"
+                    >
+                        Approve
+                    </button>
+
+                    <button
+                        class="reject-btn"
+                        onclick="rejectLeave(this)"
+                    >
+                        Reject
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="approval-item">
+
+                <div class="employee-avatar">
+                    AS
+                </div>
+
+                <div class="approval-info">
+
+                    <strong>
+                        Anjali Shah
+                    </strong>
+
+                    <span>
+                        Sick Leave • Aug 10 - Aug 11 • 2 days
+                    </span>
+
+                </div>
+
+                <div class="approval-actions">
+
+                    <button
+                        class="approve-btn"
+                        onclick="approveLeave(this)"
+                    >
+                        Approve
+                    </button>
+
+                    <button
+                        class="reject-btn"
+                        onclick="rejectLeave(this)"
+                    >
+                        Reject
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="approval-item">
+
+                <div class="employee-avatar">
+                    VP
+                </div>
+
+                <div class="approval-info">
+
+                    <strong>
+                        Vikram Patel
+                    </strong>
+
+                    <span>
+                        Casual Leave • Aug 18 • 1 day
+                    </span>
+
+                </div>
+
+                <div class="approval-actions">
+
+                    <button
+                        class="approve-btn"
+                        onclick="approveLeave(this)"
+                    >
+                        Approve
+                    </button>
+
+                    <button
+                        class="reject-btn"
+                        onclick="rejectLeave(this)"
+                    >
+                        Reject
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="approval-item">
+
+                <div class="employee-avatar">
+                    NP
+                </div>
+
+                <div class="approval-info">
+
+                    <strong>
+                        Neha Patel
+                    </strong>
+
+                    <span>
+                        Personal Leave • Aug 20 - Aug 21 • 2 days
+                    </span>
+
+                </div>
+
+                <div class="approval-actions">
+
+                    <button
+                        class="approve-btn"
+                        onclick="approveLeave(this)"
+                    >
+                        Approve
+                    </button>
+
+                    <button
+                        class="reject-btn"
+                        onclick="rejectLeave(this)"
+                    >
+                        Reject
+                    </button>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- DEPARTMENT -->
+
+    <div
+        class="card"
+        id="departmentSection"
+    >
+
+        <div class="card-header">
+
+            <h2>
+                🏢 Department Overview
+            </h2>
+
+            <span class="view-link">
+                2026
+            </span>
+
+        </div>
+
+
+        <div class="department">
+
+            <div class="department-top">
+
+                <strong>
+                    Engineering
+                </strong>
+
+                <span>
+                    82 Employees
+                </span>
+
+            </div>
+
+            <div class="progress">
+
+                <div
+                    class="progress-bar"
+                    style="width:82%"
+                ></div>
+
+            </div>
+
+        </div>
+
+
+        <div class="department">
+
+            <div class="department-top">
+
+                <strong>
+                    Sales & Marketing
+                </strong>
+
+                <span>
+                    56 Employees
+                </span>
+
+            </div>
+
+            <div class="progress">
+
+                <div
+                    class="progress-bar"
+                    style="width:56%"
+                ></div>
+
+            </div>
+
+        </div>
+
+
+        <div class="department">
+
+            <div class="department-top">
+
+                <strong>
+                    Finance
+                </strong>
+
+                <span>
+                    34 Employees
+                </span>
+
+            </div>
+
+            <div class="progress">
+
+                <div
+                    class="progress-bar"
+                    style="width:34%"
+                ></div>
+
+            </div>
+
+        </div>
+
+
+        <div class="department">
+
+            <div class="department-top">
+
+                <strong>
+                    Human Resources
+                </strong>
+
+                <span>
+                    21 Employees
+                </span>
+
+            </div>
+
+            <div class="progress">
+
+                <div
+                    class="progress-bar"
+                    style="width:21%"
+                ></div>
+
+            </div>
+
+        </div>
+
+
+        <div class="department">
+
+            <div class="department-top">
+
+                <strong>
+                    Operations
+                </strong>
+
+                <span>
+                    55 Employees
+                </span>
+
+            </div>
+
+            <div class="progress">
+
+                <div
+                    class="progress-bar"
+                    style="width:55%"
+                ></div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     EMPLOYEE TABLE
+===================================================== -->
+
+<div
+    class="card table-card"
+    id="employeeSection"
+>
+
+    <div class="card-header">
+
+        <h2>
+            👥 Employee Management
+        </h2>
+
+        <span
+            class="view-link"
+            onclick="addEmployee()"
+        >
+            + Add Employee
+        </span>
+
+    </div>
+
+
+    <div class="table-toolbar">
+
+        <select
+            class="filter"
+            id="departmentFilter"
+            onchange="filterEmployees()"
+        >
+
+            <option value="">
+                All Departments
+            </option>
+
+            <option value="Engineering">
+                Engineering
+            </option>
+
+            <option value="Sales">
+                Sales & Marketing
+            </option>
+
+            <option value="Finance">
+                Finance
+            </option>
+
+            <option value="HR">
+                Human Resources
+            </option>
+
+            <option value="Operations">
+                Operations
+            </option>
+
+        </select>
+
+
+        <select
+            class="filter"
+            id="statusFilter"
+            onchange="filterEmployees()"
+        >
+
+            <option value="">
+                All Status
+            </option>
+
+            <option value="Active">
+                Active
+            </option>
+
+            <option value="On Leave">
+                On Leave
+            </option>
+
+            <option value="Inactive">
+                Inactive
+            </option>
+
+        </select>
+
+    </div>
+
+
+    <div class="table-wrapper">
+
+        <table id="employeeTable">
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Employee
+                    </th>
+
+                    <th>
+                        Department
+                    </th>
+
+                    <th>
+                        Designation
+                    </th>
+
+                    <th>
+                        Join Date
+                    </th>
+
+                    <th>
+                        Leave Balance
+                    </th>
+
+                    <th>
+                        Status
+                    </th>
+
+                    <th>
+                        Action
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+
+                <tr
+                    data-department="Engineering"
+                    data-status="Active"
+                    data-search="rahul patel engineering software developer"
+                >
+
+                    <td>
+
+                        <div class="employee-cell">
+
+                            <div class="small-avatar">
+                                RP
+                            </div>
+
+                            <div class="employee-name">
+
+                                <strong>
+                                    Rahul Patel
+                                </strong>
+
+                                <span>
+                                    EMP-1001
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+                    <td>
+                        Engineering
+                    </td>
+
+                    <td>
+                        Software Developer
+                    </td>
+
+                    <td>
+                        Jan 12, 2023
+                    </td>
+
+                    <td>
+                        14 Days
+                    </td>
+
+                    <td>
+
+                        <span
+                            class="status status-active"
+                        >
+
+                            <span
+                                class="status-dot"
+                            ></span>
+
+                            Active
+
+                        </span>
+
+                    </td>
+
+                    <td>
+                        <span
+                            class="view-link"
+                            onclick="showToast('Rahul Patel profile opened')"
+                        >
+                            View
+                        </span>
+                    </td>
+
+                </tr>
+
+
+                <tr
+                    data-department="Sales"
+                    data-status="On Leave"
+                    data-search="anjali shah sales marketing sales executive"
+                >
+
+                    <td>
+
+                        <div class="employee-cell">
+
+                            <div class="small-avatar">
+                                AS
+                            </div>
+
+                            <div class="employee-name">
+
+                                <strong>
+                                    Anjali Shah
+                                </strong>
+
+                                <span>
+                                    EMP-1002
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+                    <td>
+                        Sales & Marketing
+                    </td>
+
+                    <td>
+                        Sales Executive
+                    </td>
+
+                    <td>
+                        Mar 05, 2024
+                    </td>
+
+                    <td>
+                        9 Days
+                    </td>
+
+                    <td>
+
+                        <span
+                            class="status status-leave"
+                        >
+
+                            <span
+                                class="status-dot"
+                            ></span>
+
+                            On Leave
+
+                        </span>
+
+                    </td>
+
+                    <td>
+                        <span
+                            class="view-link"
+                            onclick="showToast('Anjali Shah profile opened')"
+                        >
+                            View
+                        </span>
+                    </td>
+
+                </tr>
+
+
+                <tr
+                    data-department="Finance"
+                    data-status="Active"
+                    data-search="vikram patel finance accountant"
+                >
+
+                    <td>
+
+                        <div class="employee-cell">
+
+                            <div class="small-avatar">
+                                VP
+                            </div>
+
+                            <div class="employee-name">
+
+                                <strong>
+                                    Vikram Patel
+                                </strong>
+
+                                <span>
+                                    EMP-1003
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+                    <td>
+                        Finance
+                    </td>
+
+                    <td>
+                        Senior Accountant
+                    </td>
+
+                    <td>
+                        Jul 18, 2022
+                    </td>
+
+                    <td>
+                        11 Days
+                    </td>
+
+                    <td>
+
+                        <span
+                            class="status status-active"
+                        >
+
+                            <span
+                                class="status-dot"
+                            ></span>
+
+                            Active
+
+                        </span>
+
+                    </td>
+
+                    <td>
+                        <span
+                            class="view-link"
+                            onclick="showToast('Vikram Patel profile opened')"
+                        >
+                            View
+                        </span>
+                    </td>
+
+                </tr>
+
+
+                <tr
+                    data-department="HR"
+                    data-status="Active"
+                    data-search="neha patel hr human resources hr executive"
+                >
+
+                    <td>
+
+                        <div class="employee-cell">
+
+                            <div class="small-avatar">
+                                NP
+                            </div>
+
+                            <div class="employee-name">
+
+                                <strong>
+                                    Neha Patel
+                                </strong>
+
+                                <span>
+                                    EMP-1004
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+                    <td>
+                        Human Resources
+                    </td>
+
+                    <td>
+                        HR Executive
+                    </td>
+
+                    <td>
+                        Nov 09, 2023
+                    </td>
+
+                    <td>
+                        13 Days
+                    </td>
+
+                    <td>
+
+                        <span
+                            class="status status-active"
+                        >
+
+                            <span
+                                class="status-dot"
+                            ></span>
+
+                            Active
+
+                        </span>
+
+                    </td>
+
+                    <td>
+                        <span
+                            class="view-link"
+                            onclick="showToast('Neha Patel profile opened')"
+                        >
+                            View
+                        </span>
+                    </td>
+
+                </tr>
+
+
+                <tr
+                    data-department="Operations"
+                    data-status="Inactive"
+                    data-search="amit joshi operations manager"
+                >
+
+                    <td>
+
+                        <div class="employee-cell">
+
+                            <div class="small-avatar">
+                                AJ
+                            </div>
+
+                            <div class="employee-name">
+
+                                <strong>
+                                    Amit Joshi
+                                </strong>
+
+                                <span>
+                                    EMP-1005
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+                    <td>
+                        Operations
+                    </td>
+
+                    <td>
+                        Operations Manager
+                    </td>
+
+                    <td>
+                        Feb 14, 2021
+                    </td>
+
+                    <td>
+                        0 Days
+                    </td>
+
+                    <td>
+
+                        <span
+                            class="status status-inactive"
+                        >
+
+                            <span
+                                class="status-dot"
+                            ></span>
+
+                            Inactive
+
+                        </span>
+
+                    </td>
+
+                    <td>
+                        <span
+                            class="view-link"
+                            onclick="showToast('Amit Joshi profile opened')"
+                        >
+                            View
+                        </span>
+                    </td>
+
+                </tr>
+
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     CHARTS
+===================================================== -->
+
+<div class="grid">
+
+
+    <div class="card">
+
+        <div class="card-header">
+
+            <h2>
+                📊 Leave Trends
+            </h2>
+
+            <span class="view-link">
+                2026
+            </span>
+
+        </div>
+
+
+        <div class="chart-box">
+
+            <canvas
+                id="leaveTrendChart"
+            ></canvas>
+
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="card-header">
+
+            <h2>
+                🥧 Leave Distribution
+            </h2>
+
+            <span class="view-link">
+                This Year
+            </span>
+
+        </div>
+
+
+        <div class="chart-box">
+
+            <canvas
+                id="leaveDistributionChart"
+            ></canvas>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     QUICK ACTIONS
+===================================================== -->
+
+<div class="card">
+
+    <div class="card-header">
+
+        <h2>
+            ⚡ Quick HR Actions
+        </h2>
+
+    </div>
+
+
+    <div class="quick-actions">
+
+
+        <button
+            class="quick-btn"
+            onclick="addEmployee()"
+        >
+
+            <strong>
+                👤 Add Employee
+            </strong>
+
+            <span>
+                Create a new employee profile
+            </span>
+
+        </button>
+
+
+        <button
+            class="quick-btn"
+            onclick="exportEmployees()"
+        >
+
+            <strong>
+                📥 Export Employees
+            </strong>
+
+            <span>
+                Download employee data as CSV
+            </span>
+
+        </button>
+
+
+        <button
+            class="quick-btn"
+            onclick="showToast('Leave report generated successfully')"
+        >
+
+            <strong>
+                📊 Generate Leave Report
+            </strong>
+
+            <span>
+                Create monthly leave report
+            </span>
+
+        </button>
+
+
+        <button
+            class="quick-btn"
+            onclick="showToast('Email notification sent to selected employees')"
+        >
+
+            <strong>
+                ✉️ Send Notification
+            </strong>
+
+            <span>
+                Notify employees about leave policies
+            </span>
+
+        </button>
+
+
+    </div>
+
+</div>
+
+
+</section>
+
+</main>
+
+
+<!-- TOAST -->
+
+<div
+    class="toast"
+    id="toast"
+></div>
+
+
+<script>
+
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+function toggleSidebar(){
+
+    document
+        .getElementById("sidebar")
+        .classList
+        .toggle("open");
+
+}
+
+
+/* =====================================================
+   ACTIVE MENU
+===================================================== */
+
+function setActive(button){
+
+    document
+        .querySelectorAll(".nav-item")
+        .forEach(
+            function(item){
+
+                item.classList.remove(
+                    "active"
+                );
+
+            }
+        );
+
+    button.classList.add(
+        "active"
+    );
+
+}
+
+
+/* =====================================================
+   SCROLL
+===================================================== */
+
+function scrollToSection(id){
+
+    const element =
+        document.getElementById(
+            id
+        );
+
+    if(element){
+
+        element.scrollIntoView({
+            behavior:"smooth"
+        });
+
+    }
+
+}
+
+
+/* =====================================================
+   DARK MODE
+===================================================== */
+
+function toggleDarkMode(){
+
+    document.body
+        .classList
+        .toggle("dark");
+
+
+    const dark =
+        document.body
+        .classList
+        .contains("dark");
+
+
+    localStorage.setItem(
+        "leaveflowHRDarkMode",
+        dark
+            ? "true"
+            : "false"
+    );
+
+
+    showToast(
+        dark
+            ? "Dark mode enabled"
+            : "Light mode enabled"
+    );
+
+}
+
+
+if(
+    localStorage.getItem(
+        "leaveflowHRDarkMode"
+    ) === "true"
+){
+
+    document.body
+        .classList
+        .add("dark");
+
+}
+
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+let toastTimer;
+
+
+function showToast(message){
+
+    const toast =
+        document.getElementById(
+            "toast"
+        );
+
+
+    toast.textContent =
+        message;
+
+
+    toast.classList.add(
+        "show"
+    );
+
+
+    clearTimeout(
+        toastTimer
+    );
+
+
+    toastTimer =
+        setTimeout(
+            function(){
+
+                toast.classList.remove(
+                    "show"
+                );
+
+            },
+            2800
+        );
+
+}
+
+
+/* =====================================================
+   APPROVE LEAVE
+===================================================== */
+
+function approveLeave(button){
+
+    const item =
+        button.closest(
+            ".approval-item"
+        );
+
+
+    const name =
+        item
+        .querySelector(
+            ".approval-info strong"
+        )
+        .textContent
+        .trim();
+
+
+    item.remove();
+
+
+    updateApprovalCount();
+
+
+    showToast(
+        name
+        + "'s leave request approved."
+    );
+
+}
+
+
+/* =====================================================
+   REJECT LEAVE
+===================================================== */
+
+function rejectLeave(button){
+
+    const item =
+        button.closest(
+            ".approval-item"
+        );
+
+
+    const name =
+        item
+        .querySelector(
+            ".approval-info strong"
+        )
+        .textContent
+        .trim();
+
+
+    item.remove();
+
+
+    updateApprovalCount();
+
+
+    showToast(
+        name
+        + "'s leave request rejected."
+    );
+
+}
+
+
+/* =====================================================
+   APPROVAL COUNT
+===================================================== */
+
+function updateApprovalCount(){
+
+    const count =
+        document
+        .querySelectorAll(
+            "#approvalList .approval-item"
+        )
+        .length;
+
+
+    document.getElementById(
+        "approvalBadge"
+    ).textContent =
+        count;
+
+
+    document.getElementById(
+        "pendingCount"
+    ).textContent =
+        count;
+
+}
+
+
+/* =====================================================
+   SEARCH EMPLOYEES
+===================================================== */
+
+function searchEmployees(){
+
+    const query =
+        document
+        .getElementById(
+            "globalSearch"
+        )
+        .value
+        .toLowerCase()
+        .trim();
+
+
+    const rows =
+        document.querySelectorAll(
+            "#employeeTable tbody tr"
+        );
+
+
+    rows.forEach(
+        function(row){
+
+            const text =
+                row
+                .getAttribute(
+                    "data-search"
+                )
+                .toLowerCase();
+
+
+            row.style.display =
+                text.includes(query)
+                    ? ""
+                    : "none";
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   FILTER EMPLOYEES
+===================================================== */
+
+function filterEmployees(){
+
+    const department =
+        document
+        .getElementById(
+            "departmentFilter"
+        )
+        .value;
+
+
+    const status =
+        document
+        .getElementById(
+            "statusFilter"
+        )
+        .value;
+
+
+    const rows =
+        document.querySelectorAll(
+            "#employeeTable tbody tr"
+        );
+
+
+    rows.forEach(
+        function(row){
+
+            const rowDepartment =
+                row.dataset.department;
+
+
+            const rowStatus =
+                row.dataset.status;
+
+
+            const departmentMatch =
+                !department ||
+                rowDepartment ===
+                department;
+
+
+            const statusMatch =
+                !status ||
+                rowStatus ===
+                status;
+
+
+            row.style.display =
+                departmentMatch &&
+                statusMatch
+                    ? ""
+                    : "none";
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   ADD EMPLOYEE
+===================================================== */
+
+function addEmployee(){
+
+    const name =
+        prompt(
+            "Enter employee name:"
+        );
+
+
+    if(
+        !name ||
+        !name.trim()
+    ){
+
+        return;
+
+    }
+
+
+    const department =
+        prompt(
+            "Enter department:"
+        );
+
+
+    if(
+        !department ||
+        !department.trim()
+    ){
+
+        return;
+
+    }
+
+
+    showToast(
+        name
+        + " added to "
+        + department
+        + "."
+    );
+
+}
+
+
+/* =====================================================
+   EXPORT EMPLOYEES CSV
+===================================================== */
+
+function exportEmployees(){
+
+    const rows =
+        document.querySelectorAll(
+            "#employeeTable tr"
+        );
+
+
+    let csv = "";
+
+
+    rows.forEach(
+        function(row){
+
+            const cells =
+                row.querySelectorAll(
+                    "th, td"
+                );
+
+
+            const data =
+                Array
+                .from(cells)
+                .map(
+                    function(cell){
+
+                        return '"'
+                            + cell
+                                .innerText
+                                .replace(
+                                    /"/g,
+                                    '""'
+                                )
+                            + '"';
+
+                    }
+                );
+
+
+            csv +=
+                data.join(",")
+                + "\n";
+
+        }
+    );
+
+
+    const blob =
+        new Blob(
+            [csv],
+            {
+                type:
+                    "text/csv;charset=utf-8;"
+            }
+        );
+
+
+    const url =
+        URL.createObjectURL(
+            blob
+        );
+
+
+    const link =
+        document.createElement(
+            "a"
+        );
+
+
+    link.href =
+        url;
+
+
+    link.download =
+        "leaveflow-employees.csv";
+
+
+    link.click();
+
+
+    URL.revokeObjectURL(
+        url
+    );
+
+
+    showToast(
+        "Employee CSV exported successfully."
+    );
+
+}
+
+
+/* =====================================================
+   LEAVE TREND CHART
+===================================================== */
+
+const trendCanvas =
+    document.getElementById(
+        "leaveTrendChart"
+    );
+
+
+new Chart(
+    trendCanvas,
+    {
+
+        type:"line",
+
+        data:{
+
+            labels:[
+
+                "Jan",
+                "Feb",
+                "Mar",
+                "Apr",
+                "May",
+                "Jun",
+                "Jul",
+                "Aug"
+
+            ],
+
+            datasets:[
+
+                {
+
+                    label:
+                        "Leave Requests",
+
+                    data:[
+
+                        18,
+                        24,
+                        20,
+                        32,
+                        28,
+                        35,
+                        31,
+                        37
+
+                    ],
+
+                    borderColor:
+                        "#4f46e5",
+
+                    backgroundColor:
+                        "rgba(79,70,229,.10)",
+
+                    fill:true,
+
+                    tension:.4,
+
+                    pointRadius:3
+
+                }
+
+            ]
+
+        },
+
+        options:{
+
+            responsive:true,
+
+            maintainAspectRatio:false,
+
+            plugins:{
+
+                legend:{
+                    display:false
+                }
+
+            },
+
+            scales:{
+
+                y:{
+
+                    beginAtZero:true,
+
+                    grid:{
+                        color:
+                            "rgba(148,163,184,.12)"
+                    }
+
+                },
+
+                x:{
+
+                    grid:{
+                        display:false
+                    }
+
+                }
+
+            }
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   LEAVE DISTRIBUTION
+===================================================== */
+
+const distributionCanvas =
+    document.getElementById(
+        "leaveDistributionChart"
+    );
+
+
+new Chart(
+    distributionCanvas,
+    {
+
+        type:"doughnut",
+
+        data:{
+
+            labels:[
+
+                "Annual Leave",
+                "Sick Leave",
+                "Casual Leave",
+                "Personal Leave",
+                "WFH"
+
+            ],
+
+            datasets:[
+
+                {
+
+                    data:[
+                        42,
+                        22,
+                        16,
+                        10,
+                        10
+                    ],
+
+                    backgroundColor:[
+
+                        "#4f46e5",
+                        "#16a34a",
+                        "#ea580c",
+                        "#7c3aed",
+                        "#0284c7"
+
+                    ],
+
+                    borderWidth:0
+
+                }
+
+            ]
+
+        },
+
+        options:{
+
+            responsive:true,
+
+            maintainAspectRatio:false,
+
+            cutout:"62%",
+
+            plugins:{
+
+                legend:{
+
+                    position:"bottom",
+
+                    labels:{
+
+                        padding:12,
+
+                        usePointStyle:true
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   LOGOUT
+===================================================== */
+
+function logout(){
+
+    const confirmed =
+        confirm(
+            "Are you sure you want to logout?"
+        );
+
+
+    if(
+        !confirmed
+    ){
+
+        return;
+
+    }
+
+
+    localStorage.removeItem(
+        "leaveflowUser"
+    );
+
+
+    window.location.href =
+        "index.html";
+
+}
+
+</script>
+
+</body>
+</html>
+
